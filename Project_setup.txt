@@ -1,0 +1,54 @@
+Virtual environment creation
+
+python -m venv env
+
+Activating virtual environment
+
+Windows:
+
+env\Scripts\activate
+
+Linux / macOS:
+
+source env/bin/activate
+
+
+Installation
+
+pip install flask python-dotenv
+
+.env file
+- .env stands for environment file.
+- It is used to store application configuration values.
+- It stores sensitive information like API keys, passwords and secret keys.
+- It helps keep sensitive information separate from Python code.
+- python-dotenv is the library used to load .env values.
+- load_dotenv() loads the values from the .env file.
+- os.getenv() is used to access a particular value.
+- We should not upload .env files to GitHub.
+
+
+SECRET_KEY in Flask
+- SECRET_KEY is a private key used by Flask to protect session data.
+- It helps prevent users from modifying session information.
+- Flask automatically signs and verifies session data using SECRET_KEY.
+- We don't need to manually encrypt or verify session data.
+- Store SECRET_KEY in the .env file and never upload it to GitHub.
+
+session
+A session is a way to store user-specific information between multiple requests while the user is using a web application.
+
+In simple words, a session helps a website remember a user after they log in.
+
+
+How it works
+1. User logs in: Flask creates session data.
+   session["admin"] = "Admin"
+
+2. Flask sends a cookie: Flask signs the session data using SECRET_KEY and sends it to the browser.
+
+3. User requests another page: The browser automatically sends the stored session cookie along with the request.
+
+4. Flask validates it: Flask checks the cookie's signature using SECRET_KEY.
+
+5. If valid: Flask retrieves the session data and makes it available to the application.
